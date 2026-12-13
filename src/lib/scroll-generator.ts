@@ -1,6 +1,5 @@
 import { getCategories, getDafOptions } from "./source-data";
 import type {
-  SourceType,
   ScrollType,
   ScrollConfig,
   StructuredConfig,
@@ -19,7 +18,7 @@ export interface GeneratedItem {
  * Generate scroll items for a structured scroll (e.g., "Learn Masechet Berakhot").
  * Produces one item per chapter/daf in order.
  */
-export function generateStructuredItems(config: StructuredConfig): GeneratedItem[] {
+function generateStructuredItems(config: StructuredConfig): GeneratedItem[] {
   const categories = getCategories(config.sourceType);
   let item = null;
 
@@ -77,7 +76,7 @@ export function generateStructuredItems(config: StructuredConfig): GeneratedItem
  * Generate a single calendar item for today.
  * Calendar scrolls generate items on-demand rather than all at once.
  */
-export function generateCalendarItemPlaceholder(
+function generateCalendarItemPlaceholder(
   config: CalendarConfig
 ): GeneratedItem {
   const typeMap: Record<string, { sourceType: string; label: string }> = {
@@ -112,31 +111,4 @@ export function generateScrollItems(
     case "custom":
       return [];
   }
-}
-
-/**
- * Look up a source item by slug to get metadata.
- */
-export function findSourceBySlug(
-  slug: string
-): { name: string; sourceType: SourceType; chapters: number; useDaf?: boolean } | null {
-  const sourceTypes: SourceType[] = ["mishnayos", "gemara", "chumash"];
-
-  for (const st of sourceTypes) {
-    const categories = getCategories(st);
-    for (const cat of categories) {
-      for (const item of cat.items) {
-        if (item.slug === slug) {
-          return {
-            name: item.name,
-            sourceType: st,
-            chapters: item.chapters,
-            useDaf: item.useDaf,
-          };
-        }
-      }
-    }
-  }
-
-  return null;
 }

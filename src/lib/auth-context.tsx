@@ -24,31 +24,9 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-const DAILY_LIMIT = 5;
-const USAGE_KEY = "scroll-usage";
-
-function getUsageToday(): number {
-  try {
-    const data = JSON.parse(localStorage.getItem(USAGE_KEY) || "{}");
-    const today = new Date().toISOString().slice(0, 10);
-    if (data.date === today) return data.count || 0;
-    return 0;
-  } catch {
-    return 0;
-  }
-}
-
-function setUsageToday(count: number) {
-  try {
-    const today = new Date().toISOString().slice(0, 10);
-    localStorage.setItem(USAGE_KEY, JSON.stringify({ date: today, count }));
-  } catch {}
-}
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [usageCount, setUsageCount] = useState(0);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -61,8 +39,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
     });
-
-    setUsageCount(getUsageToday());
 
     return () => subscription.unsubscribe();
   }, []);

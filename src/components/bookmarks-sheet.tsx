@@ -10,14 +10,14 @@ interface Props {
 }
 
 export function BookmarksSheet({ onClose, onTapTweet }: Props) {
-  const [bookmarks, setBookmarks] = useState<StormTweet[]>([]);
-
-  useEffect(() => {
+  const [bookmarks, setBookmarks] = useState<StormTweet[]>(() => {
     try {
       const saved = localStorage.getItem("scroll-saved");
-      if (saved) setBookmarks(JSON.parse(saved));
-    } catch {}
-  }, []);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
 
   const removeBookmark = (id: string) => {
     const updated = bookmarks.filter((b) => b.id !== id);

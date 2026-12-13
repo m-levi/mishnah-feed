@@ -205,12 +205,12 @@ ${textList}`;
 }
 
 export async function POST(req: Request) {
-  // Verify cron secret or allow manual trigger
+  // When CRON_SECRET is set, only callers with it may trigger generation.
+  // Without it (local development) the route stays open.
   const authHeader = req.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
   if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    // Allow without secret in dev, but log warning
-    console.warn("Pre-generate called without valid cron secret");
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const results: { success: string[]; failed: string[] } = {

@@ -15,18 +15,6 @@ export interface SourceItem {
   segmentsPerChapter?: number[]; // mishnayot per perek (Mishnah) or verses per chapter (Tanakh)
 }
 
-/** Get the number of segments (mishnayot/verses) in a specific chapter */
-export function getSegmentCount(item: SourceItem, chapter: number): number {
-  if (!item.segmentsPerChapter) return 0;
-  return item.segmentsPerChapter[chapter - 1] || 0;
-}
-
-/** Get total segments across all chapters */
-export function getTotalSegments(item: SourceItem): number {
-  if (!item.segmentsPerChapter) return 0;
-  return item.segmentsPerChapter.reduce((a, b) => a + b, 0);
-}
-
 export function getCategories(sourceType: SourceType): SourceCategory[] {
   switch (sourceType) {
     case "mishnayos":
