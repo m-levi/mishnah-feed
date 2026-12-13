@@ -14,7 +14,7 @@ import { AuthModal } from "@/components/auth-modal";
 import { StormCard } from "@/components/storm-card";
 import { TweetSkeleton } from "@/components/tweet-skeleton";
 import { supabase } from "@/lib/supabase";
-import type { Scroll, ScrollItem, StormTweet } from "@/lib/types";
+import type { Scroll, StormTweet } from "@/lib/types";
 
 export default function ScrollViewPage() {
   const { id } = useParams<{ id: string }>();
@@ -28,7 +28,6 @@ export default function ScrollViewPage() {
   const [currentPosition, setCurrentPosition] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  const [items, setItems] = useState<ScrollItem[]>([]);
   const [tweets, setTweets] = useState<StormTweet[]>([]);
   const [loadingContent, setLoadingContent] = useState(false);
   const [hasMore, setHasMore] = useState(true);
@@ -94,7 +93,6 @@ export default function ScrollViewPage() {
 
       const data = await res.json();
       if (data.items && data.items.length > 0) {
-        setItems((prev) => [...prev, ...data.items]);
         // Flatten content into tweets
         for (const item of data.items) {
           if (item.content) {

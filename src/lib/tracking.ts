@@ -29,7 +29,7 @@ export interface TrackingEvent {
   metadata?: Record<string, unknown>;
 }
 
-let eventBuffer: TrackingEvent[] = [];
+const eventBuffer: TrackingEvent[] = [];
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 let currentUserId: string | null = null;
 let isFlushing = false;
@@ -38,7 +38,7 @@ export function setTrackingUser(id: string | null) {
   currentUserId = id;
 }
 
-export function trackEvent(event: TrackingEvent) {
+function trackEvent(event: TrackingEvent) {
   eventBuffer.push(event);
 
   if (eventBuffer.length >= MAX_BATCH) {

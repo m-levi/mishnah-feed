@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Printer } from "lucide-react";
 import { StormCard } from "@/components/storm-card";
 import type { StormTweet } from "@/lib/types";
@@ -34,12 +35,12 @@ export function SharedStormView({ ref_, tweets, createdAt }: Props) {
               <Printer className="w-3.5 h-3.5" />
               Print
             </button>
-            <a
+            <Link
               href="/"
               className="px-4 py-1.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition-all cursor-pointer"
             >
               Try It
-            </a>
+            </Link>
           </div>
         </div>
       </div>

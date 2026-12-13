@@ -100,7 +100,7 @@ export async function POST(request: Request) {
     });
 
     return Response.json({ scroll, itemCount: items.length });
-  } catch (err) {
+  } catch {
     return Response.json({ error: "Failed to create scroll" }, { status: 500 });
   }
 }

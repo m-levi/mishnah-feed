@@ -42,8 +42,10 @@ export function StormCard({ tweet, onTap }: StormCardProps) {
   const dwellStart = useRef<number | null>(null);
   const totalDwell = useRef(0);
 
-  // Load persisted state
+  // Load persisted state. This reads localStorage, so it has to run after
+  // hydration: the card is also rendered on the server for shared links.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLiked(getFavorites().includes(tweet.id));
     try {
       const saved = localStorage.getItem("scroll-saved");

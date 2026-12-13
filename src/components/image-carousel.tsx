@@ -42,7 +42,6 @@ export function ImageCarousel({ images, alt }: ImageCarouselProps) {
     touchDelta.current = 0;
   };
 
-  const allLoaded = images.every((img) => img.data);
   const anyLoaded = images.some((img) => img.data);
 
   return (

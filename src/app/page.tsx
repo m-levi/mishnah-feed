@@ -79,12 +79,6 @@ function loadPickerStates(): Record<string, PickerState> {
   };
 }
 
-function savePickerStates(states: Record<string, PickerState>) {
-  try {
-    localStorage.setItem(LS_PICKER_KEY, JSON.stringify(states));
-  } catch {}
-}
-
 function loadLastStudied(): LastStudied | null {
   try {
     const saved = localStorage.getItem(LS_LAST_STUDIED_KEY);
@@ -1073,17 +1067,6 @@ export default function HomePage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handlePickerStateChange = useCallback(
-    (newState: PickerState) => {
-      setPickerStates((prev) => {
-        const updated = { ...prev, [activeTab]: newState };
-        savePickerStates(updated);
-        return updated;
-      });
-    },
-    [activeTab]
-  );
-
   const handleContinueLearning = useCallback(() => {
     if (!lastStudied) return;
     setActiveTab("foryou");
@@ -1116,7 +1099,6 @@ export default function HomePage() {
   const imagesDone =
     tweets.filter((t) => t.needsImage && t.imageData).length +
     carouselImagesDone;
-  const activeTabIndex = tabs.findIndex((t) => t.key === activeTab);
 
   const sidebarNavItems: { key: string; label: string; icon: typeof Home }[] = [
     { key: "foryou", label: "For You", icon: Home },
